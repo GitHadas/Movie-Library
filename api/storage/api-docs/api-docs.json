@@ -1,0 +1,282 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Movie Library API",
+        "description": "API documentation for the Movie Library",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/api/movies": {
+            "get": {
+                "tags": [
+                    "Movies"
+                ],
+                "summary": "Get list of movies",
+                "operationId": "getMovies",
+                "parameters": [
+                    {
+                        "name": "search_key",
+                        "in": "query",
+                        "description": "Search term for title or director",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Movies"
+                ],
+                "summary": "Store a new movie",
+                "operationId": "storeMovie",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "title"
+                                ],
+                                "properties": {
+                                    "uuid": {
+                                        "type": "string",
+                                        "example": "123e4567-e89b-12d3-a456-426614174000"
+                                    },
+                                    "title": {
+                                        "type": "string",
+                                        "example": "Inception"
+                                    },
+                                    "release_date": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2010-07-16"
+                                    },
+                                    "poster_url": {
+                                        "type": "string",
+                                        "example": "https://example.com/poster.jpg"
+                                    },
+                                    "director": {
+                                        "type": "string",
+                                        "example": "Christopher Nolan"
+                                    },
+                                    "runtime_minutes": {
+                                        "type": "integer",
+                                        "example": 148
+                                    },
+                                    "actors": {
+                                        "type": "string",
+                                        "example": "Leonardo DiCaprio, Joseph Gordon-Levitt"
+                                    },
+                                    "imdb_id": {
+                                        "type": "string",
+                                        "example": "tt1375666"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Movie created successfully"
+                    },
+                    "409": {
+                        "description": "Movie already exists"
+                    },
+                    "500": {
+                        "description": "Internal server error"
+                    }
+                }
+            }
+        },
+        "/api/movies/{uuid}": {
+            "get": {
+                "tags": [
+                    "Movies"
+                ],
+                "summary": "Get a single movie by UUID",
+                "operationId": "getMovie",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "UUID of the movie",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Movie found"
+                    },
+                    "404": {
+                        "description": "Movie not found"
+                    },
+                    "500": {
+                        "description": "Internal server error"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Movies"
+                ],
+                "summary": "Update a movie by UUID",
+                "operationId": "updateMovie",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "UUID of the movie",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "title"
+                                ],
+                                "properties": {
+                                    "title": {
+                                        "type": "string",
+                                        "example": "Inception"
+                                    },
+                                    "release_date": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2010-07-16"
+                                    },
+                                    "poster_url": {
+                                        "type": "string",
+                                        "example": "https://example.com/poster.jpg"
+                                    },
+                                    "director": {
+                                        "type": "string",
+                                        "example": "Christopher Nolan"
+                                    },
+                                    "runtime_minutes": {
+                                        "type": "integer",
+                                        "example": 148
+                                    },
+                                    "actors": {
+                                        "type": "string",
+                                        "example": "Leonardo DiCaprio, Joseph Gordon-Levitt"
+                                    },
+                                    "imdb_id": {
+                                        "type": "string",
+                                        "example": "tt1375666"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Movie updated successfully"
+                    },
+                    "404": {
+                        "description": "Movie not found"
+                    },
+                    "500": {
+                        "description": "Internal server error"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Movies"
+                ],
+                "summary": "Delete a movie by UUID",
+                "operationId": "deleteMovie",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "description": "UUID of the movie",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Movie deleted successfully"
+                    },
+                    "404": {
+                        "description": "Movie not found"
+                    },
+                    "500": {
+                        "description": "Internal server error"
+                    }
+                }
+            }
+        },
+        "/api/movies/import": {
+            "post": {
+                "tags": [
+                    "Movies"
+                ],
+                "summary": "Import movie data from OMDb",
+                "operationId": "importMovie",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "query"
+                                ],
+                                "properties": {
+                                    "query": {
+                                        "type": "string",
+                                        "example": "Inception"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Movie imported successfully"
+                    },
+                    "400": {
+                        "description": "Bad request / missing API key"
+                    },
+                    "404": {
+                        "description": "Movie not found in OMDb"
+                    },
+                    "500": {
+                        "description": "Internal server error"
+                    }
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Movies",
+            "description": "Movies"
+        }
+    ]
+}

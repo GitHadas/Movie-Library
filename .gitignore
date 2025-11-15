@@ -1,0 +1,39 @@
+# Backend (Laravel)
+movie-library/vendor/
+movie-library/.env
+movie-library/.env.local
+movie-library/.env.*.local
+movie-library/storage/logs/
+movie-library/storage/framework/cache/
+movie-library/storage/framework/sessions/
+movie-library/storage/framework/views/
+movie-library/bootstrap/cache/
+movie-library/.DS_Store
+movie-library/Thumbs.db
+movie-library/*.log
+
+# Frontend (Vue)
+public-catalog/node_modules/
+public-catalog/dist/
+public-catalog/.DS_Store
+public-catalog/Thumbs.db
+public-catalog/*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+
+# Root level
+.env
+.env.local
+node_modules/
